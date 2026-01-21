@@ -1,6 +1,6 @@
 We recommend using **Python 3.9** and the following packages with the mentioned version. We recommand to use Docker images from our remote repository.
 
-## Required packages
+# Required packages
 We recommand to use Python 3.9 and the following packages with the mentioned version.
 
 * torch==2.1.1+cu118
@@ -30,7 +30,7 @@ Optional: for converting *.hic/.cool* files into nXn matrix.
 * hic-straw==1.3.1
 * cooler==0.10.3
 
-## Pip
+# Pip
 1. First, clone the git repository
    ```
    git clone https://github.com/OluwadareLab/HiCInterpolate.git
@@ -41,7 +41,7 @@ Optional: for converting *.hic/.cool* files into nXn matrix.
    python3 -m pip install -r requirements.txt
    ``` 
 
-## Conda
+# Conda
 1. First, clone the git repository
    ```
    git clone https://github.com/OluwadareLab/HiCInterpolate.git
@@ -56,7 +56,7 @@ Optional: for converting *.hic/.cool* files into nXn matrix.
    conda activate hicinterpolate
    ```
 
-## Docker
+# Docker
 1. You can build the HiCInterpolate Docker image locally, or you can pull from our remote Repository
     * Build image in local
         1. Clone the git repository
