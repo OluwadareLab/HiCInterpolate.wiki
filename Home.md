@@ -3,12 +3,12 @@
 ## Follow the links below to get started with HiCInterpolate
 
 ### Installation
-* [Required Packages](https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#required-packages) 
+* [Required Packages](https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#required-packages)
 * [Pip]([https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#pip)
 * [Conda]([https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#conda)
 * [Docker](https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#docker)
 ### Running HiCInterpolate
-  * [Run HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/)
-  * [Output](https://github.com/OluwadareLab/HiCInterpolate/)
+* [Run HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/)
+* [Output](https://github.com/OluwadareLab/HiCInterpolate/)
 
 #### Developed by [Oluwadare Lab](https://oluwadarelab.com/)
