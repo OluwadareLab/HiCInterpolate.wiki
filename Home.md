@@ -4,8 +4,8 @@
 
 ### Installation
   * [Required Packages](https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#required-packages) 
-  * [Pip](https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#pip)
-  * [Conda](https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#conda)
+  * [Pip]([https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#pip)
+  * [Conda]([https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#conda)
   * [Docker](https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#docker)
 ### Running HiCInterpolate
   * [Run HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/)
