@@ -14,4 +14,5 @@
 
 ---
 
-#### Developed by [Oluwadare Lab](https://oluwadarelab.com/)
+
+Developed by [Oluwadare Lab](https://oluwadarelab.com/)
