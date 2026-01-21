@@ -1,6 +1,6 @@
 # HiCInterpolate: 4D Spatiotemporal Interpolation of Hi-C Data for Genome Architecture Analysis.
 
-## Follow the links below to get started with EmbedTAD
+## Follow the links below to get started with HiCInterpolate
 
 ### Installation
   * [Required Packages](https://github.com/OluwadareLab/HiCInterpolate/wiki/Installation#required-packages) 
