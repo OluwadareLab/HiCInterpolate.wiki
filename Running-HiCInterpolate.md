@@ -1,63 +1,113 @@
-# Clone HiCInterpolate:
-```
-https://github.com/OluwadareLab/HiCInterpolate.git
+# HiCInterpolate Setup and Usage Guide
+
+## Clone Repository
+
+```bash
+git clone https://github.com/OluwadareLab/HiCInterpolate.git
 cd HiCInterpolate
 ```
-# Create Docker environment(Recommanded):
-    1. Build Docker image:
-    ```
-    docker build -t hicinterpolate .
-    ```
-    Or You can directly download prebuild Docker image:
-    ```
-    docker pull oluwadarelab/hicinterpolate
-    ```
-    2. Create Docker container:
-    ```
-    docker run -itd --gpus all -v ${PWD}:${PWD} --name hicinterpolate hicinterpolate:latest
-    ```
-    3. Enter into Docker container:
-    ```
-    docker exec -it hicinterpolate bash
-    ```
 
-# Run HiCInterpolate 
-## Train HiCInterpolate:
-    1. Run in distributaed environment:
-    ```
-    torchrun --standalone --nproc_per_node=2 hicinterpolate.py --distributed --train --test --config config
-    ```
-    You will find the training config file at: `config/config.yaml`
+## Environment Setup
 
-    If you want to create your own dataset, we provided an utiliy script in the utils folder named `cool_to_square_matrix.py`
-    
-    2. After a successful training, you will find all the outputs in the output folder mentioned in the config file. We create another folder inside the output folder with the same name as config.yaml file itself. Under config folder, including best model weights as `hicinterpolate_64.pt` and the last model weights as `hicinterpolate_64_snapshot.pt`.
+You can choose one of the following methods:
 
-## Run our model:
-    1. Run the below command:
-    ```
-    torchrun inference.py --config config
-    ```
-    You will find the inference config file at: `src/inference/config.yaml`
+### Option A: Docker (Recommended)
 
-    If you want to create your inference dataset, we provided an utiliy script in utils folder named `inf_cool_to_square_matrix.py`
+#### 1. Build Docker Image
 
-    2. After a successful training, you will find all the outputs in the output folder mentioned in the config file. We create a subfolder `inference` and another subfolder inside `inference` folder with the same name as config.yaml file itself. Under the config folder, you will find `inferenced.npy` file.
+```bash
+docker build -t hicinterpolate .
+```
 
-## Run Downstream analysis:
-* Run A/B conpartment
+#### 2. Create Docker Container
+
+```bash
+docker run -itd --gpus all -v ${PWD}:${PWD} --name hicinterpolate hicinterpolate:latest
 ```
-python dsa.py -ab -i /home/hc0783.unt.ad.unt.edu/workspace/hic_interpolation/analysis_data/raw_data/dmso/chr21_yt.txt -o /home/hc0783.unt.ad.unt.edu/workspace/hic_interpolation/data/testing -r 10000 -sc 500 -ec 1000
+
+#### 3. Enter Docker Container
+
+```bash
+docker exec -it hicinterpolate bash
 ```
-* Run chromatin loops:
+
+### Option B: Conda Environment
+
+```bash
+conda create -n hicinterpolate python=3.9 -y
+conda activate hicinterpolate
+pip install --upgrade pip
+pip install -r requirements.txt
 ```
-python dsa.py -l -i /home/hc0783.unt.ad.unt.edu/workspace/hic_interpolation/analysis_data/raw_data/dmso/chr21_yt.txt -o /home/hc0783.unt.ad.unt.edu/workspace/hic_interpolation/data/testing -r 10000 -c 21 -g hg38
+
+### Option C: Pip Only
+
+```bash
+pip install --upgrade pip
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+pip install -r requirements.txt
 ```
-* Run tads:
+
+# Run HiCInterpolate
+
+## Train HiCInterpolate
+
+### Run in Distributed Environment
+
+```bash
+torchrun --standalone --nproc_per_node=2 hicinterpolate.py --distributed --train --test --config config
 ```
-python dsa.py -t -i /home/hc0783.unt.ad.unt.edu/workspace/hic_interpolation/analysis_data/raw_data/dmso/chr21_yt.txt -o /home/hc0783.unt.ad.unt.edu/workspace/hic_interpolation/data/testing -r 10000
+
+* Training configuration file: `config/config.yaml`
+* To create your own dataset, use: `utils/cool_to_square_matrix.py`
+
+### Output
+
+* Outputs are in the `output` folder specified in the config file.
+* Subfolder created with the same name as the config file.
+* Best model weights: `hicinterpolate_64.pt`
+* Last model snapshot: `hicinterpolate_64_snapshot.pt`
+
+## Run the Model (Inference)
+
+```bash
+torchrun inference.py --config config
 ```
-* Run 3D structure:
+
+* Inference config: `src/inference/config.yaml`
+* To create your inference dataset: `utils/inf_cool_to_square_matrix.py`
+
+### Output
+
+* Outputs are in `output/inference/<config_name>/`
+* Output file: `inferenced.npy`
+
+# Run Downstream Analysis
+
+### A/B Compartment
+
+```bash
+python dsa.py -ab -i /path/to/input.txt -o /path/to/output -r 10000 -sc 500 -ec 1000
 ```
-python dsa.py -s -i /home/hc0783.unt.ad.unt.edu/workspace/hic_interpolation/analysis_data/raw_data/dmso/chr21_yt.txt -o /home/hc0783.unt.ad.unt.edu/workspace/hic_interpolation/data/testing -sc 2500 -ec 3000
+
+### Chromatin Loops
+
+```bash
+python dsa.py -l -i /path/to/input.txt -o /path/to/output -r 10000 -c 21 -g hg38
 ```
+
+### TADs
+
+```bash
+python dsa.py -t -i /path/to/input.txt -o /path/to/output -r 10000
+```
+
+### 3D Structure
+
+```bash
+docker pull oluwadarelab/hicgnn:latest
+docker run --rm -it --name hicgnn_cont -v ${PWD}:/HiC-GNN oluwadarelab/hicgnn
+python HiC-GNN_main.py /path/to/input.txt
+```
+
+* More details: [[HiC-GNN GitHub](https://github.com/OluwadareLab/HiC-GNN)](https://github.com/OluwadareLab/HiC-GNN)
