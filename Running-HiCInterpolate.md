@@ -13,16 +13,25 @@ You can choose one of the following methods:
 
 ### Option A: Docker (Recommended)
 
-#### 1. Build Docker Image
+#### 1. Build Docker Image or Pull it from Docker Hub:
 
 ```bash
 docker build -t hicinterpolate .
+```
+OR 
+
+```bash
+docker pull oluwadarelab/hicinterpolate
 ```
 
 #### 2. Create Docker Container
 
 ```bash
 docker run -itd --gpus all -v ${PWD}:${PWD} --name hicinterpolate hicinterpolate:latest
+```
+OR
+```bash
+docker run -itd --gpus all -v ${PWD}:${PWD} --name hicinterpolate oluwadarelab/hicinterpolate
 ```
 
 #### 3. Enter Docker Container
