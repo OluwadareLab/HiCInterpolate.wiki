@@ -3,6 +3,6 @@
 ---
 
 # HiCInterpolate Usage Guide
-- [Run HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/wiki/Running-HiCInterpolate#run-hicinterpolate)
+- [HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/wiki/Running-HiCInterpolate#run-hicinterpolate)
 
 
