@@ -14,4 +14,5 @@
 
 # Running HiCInterpolate
 - [Run HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/wiki/Running-HiCInterpolate#run-hicinterpolate)
-- [Output](https://github.com/OluwadareLab/HiCInterpolate/wiki/Running-HiCInterpolate#output)
+
+
