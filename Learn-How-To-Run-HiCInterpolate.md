@@ -148,7 +148,7 @@ HiCInterpolate/
 ```
 It requires a predicted .npy file, the original matrix shape, and the output folder path.
 
-## Step 6: Downstream Analysis
+## Step 7: Downstream Analysis
 This program provides several command-line flags and arguments that allow users to run different downstream analyses on Hi-C contact matrices.
 
 * `-ab` or `--ab-compartments` flag enables A/B compartment analysis. When this flag is used, the user must also specify the genomic region of interest using the `--start` and `--end` arguments, which define the start and end bin indices of the region.
