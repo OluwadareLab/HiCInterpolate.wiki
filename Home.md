@@ -4,6 +4,6 @@ In this study, we developed HiCInterpolate, a 4D spatiotemporal interpolation ar
 
 
 ## Usage Guide
-- [Guide](https://github.com/OluwadareLab/HiCInterpolate/wiki/Running-HiCInterpolate)
+- [Guide](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/figure1.png)
 
 Developed by [Oluwadare Lab](https://oluwadarelab.com/)
