@@ -1,7 +1,7 @@
 # HiCInterpolate
 - [Introduction](https://github.com/OluwadareLab/HiCInterpolate/wiki)
 # Usage Guide
-- [Package Requirements](https://github.com/OluwadareLab/HiCInterpolate/wiki/Learn-How-To-Run-HiCInterpolate#packages)
+- [Package Requirements](https://github.com/OluwadareLab/HiCInterpolate/wiki/Learn-How-To-Run-HiCInterpolate#package-requirements)
 - [Clone HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/wiki/Learn-How-To-Run-HiCInterpolate#step-1-clone-repository)
 - [Environment Setup](https://github.com/OluwadareLab/HiCInterpolate/wiki/Learn-How-To-Run-HiCInterpolate#step-2-environment-setup)
   - [Option A: Docker (Recommended)](https://github.com/OluwadareLab/HiCInterpolate/wiki/Learn-How-To-Run-HiCInterpolate#option-a-docker-recommended)
