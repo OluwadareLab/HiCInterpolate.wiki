@@ -6,7 +6,7 @@
 - [Clone HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/wiki/Running-HiCInterpolate#run-hicinterpolate)
 - [Package Requirements]()
 - [Environment Setup]()
-  - [Option A: Docker]()
+  - [Option A: Docker (Recommaded)]()
   - [Option B: Conda]()
   - [Option C: Conda]()
 - [Data]()
