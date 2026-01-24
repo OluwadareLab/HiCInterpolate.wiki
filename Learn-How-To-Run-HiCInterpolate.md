@@ -186,6 +186,19 @@ Usage: Provide the predicted `.npy` file, original matrix shape, and output dire
 
 Perform various analyses on Hi-C contact matrices using our downstream analysis tools.
 
+### Input/Output Parameters
+
+| Parameter | Flag | Description | Required |
+|-----------|------|-------------|----------|
+| Input matrix | `-i, --input` | Hi-C matrix in `.txt` or `.npy` format | Yes |
+| Output directory | `-o, --output` | Directory for results | Yes |
+| Resolution | `-r, --resolution` | Bin size in base pairs | Yes |
+| Chromosome | `-c, --chromosome` | Chromosome ID (for loop analysis) | With `-l` |
+| Genome ID | `-g, --genome_id` | Genome assembly version | With `-l` |
+| Start bin | `-sc, --start` | Starting bin index | With `-ab`, `-s` |
+| End bin | `-ec, --end` | Ending bin index | With `-ab`, `-s` |
+
+
 ### Command-Line Interface
 
 **General usage:**
@@ -284,25 +297,3 @@ python dsa.py -s -i /path/to/input.txt -o /path/to/output -sc 2500 -ec 3000
 |------|--------|------|---------|---------|---------|---------|
 | ATOM | 1      | CA   | MET     | -56.821 | 14.029  | -35.235 |
 | ATOM | 2      | CA   | MET     | -53.479 | 11.632  | -35.380 |
-
----
-
-### Input/Output Parameters
-
-| Parameter | Flag | Description | Required |
-|-----------|------|-------------|----------|
-| Input matrix | `-i, --input` | Hi-C matrix in `.txt` or `.npy` format | Yes |
-| Output directory | `-o, --output` | Directory for results | Yes |
-| Resolution | `-r, --resolution` | Bin size in base pairs | Yes |
-| Chromosome | `-c, --chromosome` | Chromosome ID (for loop analysis) | With `-l` |
-| Genome ID | `-g, --genome_id` | Genome assembly version | With `-l` |
-| Start bin | `-sc, --start` | Starting bin index | With `-ab`, `-s` |
-| End bin | `-ec, --end` | Ending bin index | With `-ab`, `-s` |
-
-### Combining Multiple Analyses
-
-Run multiple analyses in a single command by combining flags (ensure all required arguments are provided):
-
-```bash
-python dsa.py -ab -t -i /path/to/input.txt -o /path/to/output -r 10000 -sc 500 -ec 1000
-```
