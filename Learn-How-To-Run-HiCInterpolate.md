@@ -177,23 +177,69 @@ Multiple analysis flags can be combined in a single run, provided that all requi
 
 
 ### A/B Compartment:
-
 ```bash
 python dsa.py -ab -i /path/to/input.txt -o /path/to/output -r 10000 -sc 500 -ec 1000
 ```
+
+* Output:
+- You will find ab_compartment.png file under your output folder.
 
 ### Chromatin Loops
 ```bash
 python dsa.py -l -i /path/to/input.txt -o /path/to/output -r 10000 -c 21 -g hg38
 ```
+
+* Output:
+- You will find a loops subdirectory under your output directory. Inside loops directory, you will find merged_loops.bedpe fild containg chromatin loops coordinates and other details.
+
+| chr1  | x1       | x2       | chr2  | y1       | y2       | name | score | strand1 | strand2 | color      | observed | expectedBL | expectedDonut | expectedH | expectedV | fdrBL        | fdrDonut     | fdrH        | fdrV        | numCollapsed | centroid1 | centroid2 | radius  |
+|-------|----------|----------|-------|----------|----------|------|-------|---------|---------|------------|----------|------------|---------------|-----------|-----------|--------------|--------------|------------|------------|--------------|-----------|-----------|---------|
+| chr21 | 9660000  | 9670000  | chr21 | 13450000 | 13460000 | .    | .     | .       | .       | 0,255,255  | 51.0     | 12.553924  | 12.484794     | 12.641066 | 12.764403 | 2.765284E-9 | 4.4349378E-9 | 3.326869E-9 | 4.239684E-9 | 6            | 9665000  | 13450000 | 11180   |
+| chr21 | 32650000 | 32660000 | chr21 | 34570000 | 34580000 | .    | .     | .       | .       | 0,255,255  | 38.0     | 13.415261  | 13.349878     | 13.635471 | 13.872615 | 0.00117912   | 0.0018885597 | 0.0013067651 | 0.0016970497 | 1            | 32655000 | 34575000 | 0       |
+| chr21 | 44210000 | 44220000 | chr21 | 44910000 | 44920000 | .    | .     | .       | .       | 0,255,255  | 172.0    | 14.372463  | 14.253437     | 14.980931 | 14.691927 | 0.0          | 0.0          | 0.0         | 0.0         | 10           | 44216000 | 44917000 | 20125   |
+| chr21 | 30730000 | 30740000 | chr21 | 31370000 | 31380000 | .    | .     | .       | .       | 0,255,255  | 70.0     | 15.406109  | 19.444122     | 15.603013 | 16.010157 | 6.8534376E-20 | 1.6903339E-15 | 1.4837505E-15 | 1.4664573E-15 | 6            | 30736666 | 31373333 | 11785   |
+| chr21 | 9690000  | 9700000  | chr21 | 9970000  | 9980000  | .    | .     | .       | .       | 0,255,255  | 140.0    | 16.30356   | 23.35135      | 20.614822 | 19.670992 | 0.0          | 0.0          | 0.0         | 0.0         | 9            | 9695000  | 9975000  | 14142   |
+
+
 ### TADs
 
 ```bash
 python dsa.py -t -i /path/to/input.txt -o /path/to/output -r 10000
 ```
 
+* Output:
+<*>.txt (BED-like) file contains TAD regions as follows-
+
+| Start     | End       |
+|-----------|-----------|
+| 9440000   | 9550000   |
+| 9670000   | 9830000   |
+| 9870000   | 10070000  |
+| 10100000  | 10690000  |
+| 10830000  | 11010000  |
+| 11200000  | 14340000  |
+| 14350000  | 15200000  |
+| 15200000  | 15300000  |
+| 15300000  | 15410000  |
+| 15410000  | 15520000  |
+
+
 ### 3D Structure
 
 ```bash
 python dsa.py -s -i /path/to/input.txt -o /path/to/output -sc 2500 -ec 3000
 ```
+
+* Output:
+you will find <sc>_<ec>_structure.pdb file in your output directory contains predicted coordinates of 3D structures.
+| Atom | Serial | Name | Residue | Chain | X       | Y       | Z       | Occupancy | TempFactor |
+|------|--------|------|---------|-------|---------|---------|---------|-----------|------------|
+| ATOM | 1      | CA   | MET     | B1    | -56.821 | 14.029  | -35.235 | 0.20      | 10.00      |
+| ATOM | 2      | CA   | MET     | B2    | -53.479 | 11.632  | -35.380 | 0.20      | 10.00      |
+| ATOM | 3      | CA   | MET     | B3    | -54.224 | 11.505  | -35.357 | 0.20      | 10.00      |
+| ATOM | 4      | CA   | MET     | B4    | -53.434 | 10.759  | -35.399 | 0.20      | 10.00      |
+| ATOM | 5      | CA   | MET     | B5    | -51.788 | 10.521  | -36.385 | 0.20      | 10.00      |
+| ATOM | 6      | CA   | MET     | B6    | -52.202 | 10.266  | -35.742 | 0.20      | 10.00      |
+| ATOM | 7      | CA   | MET     | B7    | -51.906 | 10.359  | -35.867 | 0.20      | 10.00      |
+| ATOM | 8      | CA   | MET     | B8    | -51.583 | 10.242  | -36.271 | 0.20      | 10.00      |
+| ATOM | 9      | CA   | MET     | B9    | -51.797 | 10.264  | -35.798 | 0.20      | 10.00      |
