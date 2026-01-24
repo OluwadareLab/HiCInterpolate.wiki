@@ -1,61 +1,62 @@
-# HiCInterpolate Setup and Usage Guide
+# HiCInterpolate Usage Guide
+We provided 3 environment setup options. You can choose one of them according to your preferences. We highly recommend using our prebuilt Docker image. Follow the steps one by one to get into HiCInterpolate.
 
-## Clone Repository
-
+## Step 1: Clone Repository
 ```bash
 git clone https://github.com/OluwadareLab/HiCInterpolate.git
 cd HiCInterpolate
 ```
 
-## Environment Setup
-
-You can choose one of the following methods:
-
+## Step 2: Environment Setup
 ### Option A: Docker (Recommended)
-
-#### 1. Build Docker Image or Pull it from Docker Hub:
-
-```bash
-docker build -t hicinterpolate .
-```
-OR 
-
-```bash
-docker pull oluwadarelab/hicinterpolate
-```
-
-#### 2. Create Docker Container
-
-```bash
-docker run -itd --gpus all -v ${PWD}:${PWD} --name hicinterpolate hicinterpolate:latest
-```
-OR
-```bash
-docker run -itd --gpus all -v ${PWD}:${PWD} --name hicinterpolate oluwadarelab/hicinterpolate
-```
-
-#### 3. Enter Docker Container
-
-```bash
-docker exec -it hicinterpolate bash
-```
+  You can use our prebuilt Docker image or build it from scratch using the Dockerfile we provided.
+  - Create HiCInterpolate Docker image:
+    - Option (i): Use prebuilt Docker image (**Highly recommanded**):
+      ```bash
+      docker pull oluwadarelab/hicinterpolate
+      ```
+    - Option (ii): Build Docker image from scratch:
+      ```bash
+      docker build -t hicinterpolate .
+      ```
+  - Create Docker Container:
+    ```bash
+    docker run -itd --gpus all -v ${PWD}:${PWD} --name hicinterpolate oluwadarelab/hicinterpolate:latest
+    ```
+    OR
+    ```bash
+    docker run -itd --gpus all -v ${PWD}:${PWD} --name hicinterpolate hicinterpolate:latest
+    ```
+  - Enter Docker Container
+    ```bash
+    docker exec -it hicinterpolate bash
+    ```
 
 ### Option B: Conda Environment
+  - Create conda environment:
+    ```bash
+    conda create -n hicinterpolate -y
+    ```
+  - Activate your conda environment:
+    ```bash
+    conda activate hicinterpolate
+    ```
 
-```bash
-conda create -n hicinterpolate python=3.9 -y
-conda activate hicinterpolate
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### Option C: Pip Only
-
-```bash
-pip install --upgrade pip
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
-pip install -r requirements.txt
-```
+### Option C: Python pip Environment
+  - Create Python pip environment:
+    ```bash
+    pip install --upgrade pip
+    ```
+  - Activate your pip environment:
+    ```bash
+    pip install --upgrade pip
+    ```
+  - Install required dependencies:
+    ```bash
+    pip install --upgrade pip
+    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+    pip install -r requirements.txt
+    ```
 
 # Run HiCInterpolate
 
