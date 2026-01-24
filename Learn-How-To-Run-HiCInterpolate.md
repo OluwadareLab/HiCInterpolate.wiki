@@ -231,7 +231,8 @@ python dsa.py -s -i /path/to/input.txt -o /path/to/output -sc 2500 -ec 3000
 ```
 
 * Output:
-you will find <sc>_<ec>_structure.pdb file in your output directory contains predicted coordinates of 3D structures.
+You will find <sc>_<ec>_structure.pdb file in your output directory contains predicted coordinates of 3D structures.
+
 | Atom | Serial | Name | Residue | Chain | X       | Y       | Z       | Occupancy | TempFactor |
 |------|--------|------|---------|-------|---------|---------|---------|-----------|------------|
 | ATOM | 1      | CA   | MET     | B1    | -56.821 | 14.029  | -35.235 | 0.20      | 10.00      |
