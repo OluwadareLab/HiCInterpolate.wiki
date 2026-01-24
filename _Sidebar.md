@@ -1,5 +1,5 @@
 # HiCInterpolate
-- [Introduction](https://github.com/OluwadareLab/HiCInterpolate/wiki/HiCInterpolate)
+- [Introduction](https://github.com/OluwadareLab/HiCInterpolate/wiki)
 # Usage Guide
 - [Overview](https://github.com/OluwadareLab/HiCInterpolate/wiki/Learn-How-To-Run-HiCInterpolate#overview)
    - [System Requirements](https://github.com/OluwadareLab/HiCInterpolate/wiki/Learn-How-To-Run-HiCInterpolate#system-requirements)
