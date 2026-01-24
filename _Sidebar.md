@@ -1,8 +1,6 @@
 # HiCInterpolate
 - [Introduction](https://github.com/OluwadareLab/HiCInterpolate/wiki)
----
-
-# HiCInterpolate Usage Guide
+# Usage Guide
 - [Clone HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/wiki/Running-HiCInterpolate#run-hicinterpolate)
 - [Package Requirements]()
 - [Environment Setup]()
