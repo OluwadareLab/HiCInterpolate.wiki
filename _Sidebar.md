@@ -8,7 +8,7 @@
 - [Environment Setup]()
   - [Option A: Docker (Recommaded)]()
   - [Option B: Conda]()
-  - [Option C: Conda]()
+  - [Option C: Python env]()
 - [Data]()
 - [Train HiCInterpolate]()
 - [Inference]()
