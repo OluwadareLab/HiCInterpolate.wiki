@@ -1,4 +1,32 @@
 # HiCInterpolate Usage Guide
+## Packages
+We used python3.9 and pytorch to implement our HiCInterpolate model. By default we used GPU. Here is the package list we used in this model development.
+
+* torch
+* torchvision
+* torchaudio
+* tensorflow
+* torch-geometric
+* torch-sparse
+* torch-scatter
+* cupy-cuda11x
+* cugraph-cu11
+* numpy
+* scipy
+* pandas
+* scikit-learn
+* networkx
+* matplotlib
+* seaborn
+* cooler
+* tqdm
+* omegaconf
+* torchmetrics
+* lpips
+* wandb
+* gensim
+* fastdtw
+
 We provided 3 environment setup options. You can choose one of them according to your preferences. We highly recommend using our prebuilt Docker image. Follow the steps one by one to get into HiCInterpolate.
 
 ## Step 1: Clone Repository
@@ -182,7 +210,8 @@ python dsa.py -ab -i /path/to/input.txt -o /path/to/output -r 10000 -sc 500 -ec 
 ```
 
 * Output:
-- You will find ab_compartment.png file under your output folder.
+You will find ab_compartment.png file under your output folder.
+![A/B Compartments](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/chr11_yt.png)
 
 ### Chromatin Loops
 ```bash
