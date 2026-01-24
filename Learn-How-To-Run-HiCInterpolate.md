@@ -57,12 +57,19 @@ cd HiCInterpolate
     pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
     pip install -r requirements.txt
     ```
+## Step 3: Data
+In this step, you will prepare your dataset. HiCInterpolate requires a *64x64* square Hi-C contact matrix in *.npy* format from *nxn* full Hi-C contact matrix. To accelerate the process, we provided a utility script to convert .cool format Hi-C contact matrix into *nxn* Hi-C contact matrix, dividing them into *64x64* patch sizes. You will find cool_to_square_matrix.py under utils folder:
 
-# Run HiCInterpolate
+HiCInterpolate/
+├── utils/
+│   ├── cool_to_square_matrix.py
 
-## Train HiCInterpolate
 
-### Run in Distributed Environment
+If you want our dataset used in this study to train our model, please download it from: [HiCInterpolate Dataset](https://doi.org/10.5281/zenodo.18319340)
+
+## Train HiCInterpolate:
+To train HiCInterpolate, first you need to define your configurations in config.yaml file. After that, run the training command to train HiCInterpolate.
+- Prepare your config.yaml file:
 
 ```bash
 torchrun --standalone --nproc_per_node=2 hicinterpolate.py --distributed --train --test --config config
