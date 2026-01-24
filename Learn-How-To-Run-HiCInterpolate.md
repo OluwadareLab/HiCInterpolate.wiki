@@ -1,5 +1,5 @@
 # HiCInterpolate Usage Guide
-## Packages
+## Package Requirements
 We used python3.9 and pytorch to implement our HiCInterpolate model. By default we used GPU. Here is the package list we used in this model development.
 
 * torch
