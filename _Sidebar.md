@@ -11,6 +11,7 @@
   - [Option C: Python env]()
 - [Data]()
 - [Train HiCInterpolate]()
+- [Pre-trained Model]()
 - [Inference]()
 - [Downstream Analysis]()
   - [A/B Compartments]()
