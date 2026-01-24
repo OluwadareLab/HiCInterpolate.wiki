@@ -3,6 +3,17 @@
 ---
 
 # HiCInterpolate Usage Guide
-- [HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/wiki/Running-HiCInterpolate#run-hicinterpolate)
-
+- [Clone HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/wiki/Running-HiCInterpolate#run-hicinterpolate)
+- [Package Requirements]
+- [Environment Setup]
+  - [Option A: Docker]
+  - [Option B: Conda]
+  - [Option C: Conda]
+- [Train HiCInterpolate]
+- [Inference]
+- [Downstream Analysis]
+  - [A/B Compartments]
+  - [Loops]
+  - [TADs]
+  - [3D Structure] 
 
