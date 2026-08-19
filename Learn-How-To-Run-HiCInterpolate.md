@@ -12,7 +12,7 @@ HiCInterpolate is implemented in Python 3.9 with PyTorch and designed to leverag
 ### Key Dependencies
 - **Deep Learning:** PyTorch, TensorFlow, torch-geometric
 - **Scientific Computing:** NumPy, SciPy, pandas, scikit-learn
-- **Genome Analysis:** NetworkX, cooler
+- **Genome Analysis:** NetworkX, cooler, cooltools
 - **Visualization:** Matplotlib, seaborn
 - **Utilities:** tqdm, omegaconf, torchmetrics, lpips, wandb, gensim, fastdtw
 - **GPU Support:** CUDA (cupy-cuda11x, cugraph-cu11)
@@ -127,12 +127,25 @@ Inside `output` folder:
 
 ### Step 5: Use Pretrained Models
 
-**Best Model:**
-[HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/hicinterpolate_64.pt)
+**Best Model (25KB):**
 
-
+[HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/hicinterpolate.pt)
 **Latest Snapshot:**
-[Snapshot (300 epochs)](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/hicinterpolate_64_snapshot.pt)
+[Snapshot (100 epochs)](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/hicinterpolate_snapshot.pt)
+
+**Other Model:**
+
+***5KB***
+[HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/hicinterpolate_5.pt)
+**Latest Snapshot:**
+[Snapshot (100 epochs)](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/hicinterpolate_snapshot_5.pt)
+
+***10KB***
+[HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/hicinterpolate_10.pt)
+**Latest Snapshot:**
+[Snapshot (100 epochs)](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/hicinterpolate_64_snapshot_10.pt)
+
+
 
 ---
 
@@ -182,22 +195,8 @@ Usage: Provide the predicted `.npy` file, original matrix shape, and output dire
 ---
 
 ### Step 7: Downstream Analysis
-## Downstream Analysis
 
 Perform various analyses on Hi-C contact matrices using our downstream analysis tools.
-
-### Input/Output Parameters
-
-| Parameter | Flag | Description | Required |
-|-----------|------|-------------|----------|
-| Input matrix | `-i, --input` | Hi-C matrix in `.txt` or `.npy` format | Yes |
-| Output directory | `-o, --output` | Directory for results | Yes |
-| Resolution | `-r, --resolution` | Bin size in base pairs | Yes |
-| Chromosome | `-c, --chromosome` | Chromosome ID (for loop analysis) | With `-l` |
-| Genome ID | `-g, --genome_id` | Genome assembly version | With `-l` |
-| Start bin | `-sc, --start` | Starting bin index | With `-ab`, `-s` |
-| End bin | `-ec, --end` | Ending bin index | With `-ab`, `-s` |
-
 
 ### Command-Line Interface
 
@@ -210,52 +209,52 @@ python dsa.py [options] -i <input> -o <output> [-r resolution] [additional args]
 
 #### A/B Compartments
 
-Identify active (A) and inactive (B) compartments in a genomic region.
+Identify active (A) and inactive (B) compartments in a genomic region using cooltools `eigs_cis`. The selected region should span at least 50 bins.
 
 **Required arguments:**
 - `-ab` — Enable A/B compartment analysis
 - `-sc` — Starting bin index
 - `-ec` — Ending bin index
 
+**Optional arguments:**
+- `-c` — Chromosome identifier (default: `chr1`)
+
 **Command:**
 ```bash
-python dsa.py -ab -i /path/to/input.txt -o /path/to/output -r 10000 -sc 500 -ec 1000
+python dsa.py -ab -i /path/to/input.txt -o /path/to/output -r 10000 -c 11 -sc 500 -ec 1000
 ```
 
 **Output:**
 - `ab_compartment.png` — Compartment visualization
 
-![A/B Compartments Example](https://github.com/OluwadareLab/HiCInterpolate/blob/main/resources/chr11_yt.png)
-
 ---
 
 #### Chromatin Loops
 
-Detect and annotate chromatin loops (requires Hi-C data on the same chromosome).
+Detect chromatin loops with Mustache after converting the contact matrix to `.cool`. Requires `cooler` and the Mustache CLI (`pip install mustache-hic`).
 
 **Required arguments:**
 - `-l` — Enable loop analysis
 - `-c` — Chromosome identifier
-- `-g` — Genome assembly (hg19, hg38, mm9, mm10; default: hg19)
 
 **Command:**
 ```bash
-python dsa.py -l -i /path/to/input.txt -o /path/to/output -r 10000 -c 21 -g hg38
+python dsa.py -l -i /path/to/input.txt -o /path/to/output -r 10000 -c 21
 ```
 
 **Output:**
-- `loops/merged_loops.bedpe` — Loop coordinates and statistics in BEDPE format
+- `chr21.mustache.tsv` — Loop calls in Mustache TSV format
 
-| chr1  | x1       | x2       | chr2  | y1       | y2       | score | observed | fdrBL | fdrDonut |
-|-------|----------|----------|-------|----------|----------|-------|----------|-------|----------|
-| chr21 | 9660000  | 9670000  | chr21 | 13450000 | 13460000 | 51.0  | 51.0     | 2.8e-9 | 4.4e-9  |
-| chr21 | 32650000 | 32660000 | chr21 | 34570000 | 34580000 | 38.0  | 38.0     | 0.0012 | 0.0019  |
+| BIN1_CHR | BIN1_START | BIN1_END | BIN2_CHR | BIN2_START | BIN2_END | FDR      |
+|----------|------------|----------|----------|------------|----------|----------|
+| chr21    | 9660000    | 9670000  | chr21    | 13450000   | 13460000 | 2.8e-9   |
+| chr21    | 32650000   | 32660000 | chr21    | 34570000   | 34580000 | 0.0012   |
 
 ---
 
 #### Topologically Associating Domains (TADs)
 
-Identify TAD boundaries and regions.
+Identify TAD boundaries and regions with EmbedTAD.
 
 **Required arguments:**
 - `-t` — Enable TAD analysis
@@ -266,7 +265,7 @@ python dsa.py -t -i /path/to/input.txt -o /path/to/output -r 10000
 ```
 
 **Output:**
-- `<>.txt` — BED-like format with TAD regions (Start, End)
+- EmbedTAD BED-like files under the output directory (Start, End)
 
 | Start     | End       |
 |-----------|-----------|
@@ -278,22 +277,46 @@ python dsa.py -t -i /path/to/input.txt -o /path/to/output -r 10000
 
 #### 3D Genome Structure
 
-Predict 3D coordinates from Hi-C contact matrices.
+Reconstruct 3D coordinates with FLAMINGOr and write a PDB structure. Requires `Rscript` with the FLAMINGOr package and `downstream_analysis/flamingo_main_run.R`.
 
 **Required arguments:**
 - `-s` — Enable structure prediction
+- `-r` — Resolution (bin size in bp)
+- `-c` — Chromosome identifier
 - `-sc` — Starting bin index
 - `-ec` — Ending bin index
 
 **Command:**
 ```bash
-python dsa.py -s -i /path/to/input.txt -o /path/to/output -sc 2500 -ec 3000
+python dsa.py -s -i /path/to/input.txt -o /path/to/output -r 10000 -c 11 -sc 2500 -ec 3000
 ```
 
 **Output:**
-- `<sc>_<ec>_structure.pdb` — 3D coordinates in PDB format
+- `flamingo_coords.tsv` — Predicted 3D coordinates
+- `flamingo_structure.pdb` — Structure in PDB format
 
 | Atom | Serial | Name | Residue | X       | Y       | Z       |
 |------|--------|------|---------|---------|---------|---------|
 | ATOM | 1      | CA   | MET     | -56.821 | 14.029  | -35.235 |
 | ATOM | 2      | CA   | MET     | -53.479 | 11.632  | -35.380 |
+
+---
+
+### Input/Output Parameters
+
+| Parameter | Flag | Description | Required |
+|-----------|------|-------------|----------|
+| Input matrix | `-i, --input` | Hi-C matrix in `.txt` or `.npy` format | Yes |
+| Output directory | `-o, --output` | Directory for results | Yes |
+| Resolution | `-r, --resolution` | Bin size in base pairs | Yes |
+| Chromosome | `-c, --chromosome` | Chromosome ID (`21` or `chr21`) | With `-l`, `-s`; optional with `-ab` |
+| Start bin | `-sc, --start` | Starting bin index | With `-ab`, `-s` |
+| End bin | `-ec, --end` | Ending bin index | With `-ab`, `-s` |
+
+### Combining Multiple Analyses
+
+Run multiple analyses in a single command by combining flags (ensure all required arguments are provided):
+
+```bash
+python dsa.py -ab -l -t -s -i /path/to/input.txt -o /path/to/output -r 10000 -c 11 -sc 500 -ec 1000
+```
