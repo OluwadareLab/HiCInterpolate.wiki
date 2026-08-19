@@ -1,4 +1,4 @@
-# HiCInterpolate: 4D Spatiotemporal Interpolation of Hi-C Data for Genome Architecture Analysis.
+# HiCInterpolate: 4D Spatiotemporal Interpolation and Analysis of Hi-C Data for Dynamic Genome Architecture
 
 ![HiCInterpolate](https://github.com/OluwadareLab/HiCInterpolate/blob/main/hicinterpolate.png)
 
